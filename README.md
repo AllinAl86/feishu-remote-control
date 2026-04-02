@@ -2,6 +2,39 @@
 
 > 通过飞书（Lark）远程控制 [Antigravity](https://www.cursor.com/) AI 编程助手，实现手机端随时随地与 AI 对话、文件传输、自动化任务调度。
 
+**这是一个经过个人日常高强度使用打磨的项目**，不是 demo 级别的概念验证——它是我每天 7×24 跑在生产环境的工具，经历了断网恢复、进程僵死、消息倒灌、多机冲突等各种真实场景的考验。
+
+## 🤔 为什么做这个？——现有方案的痛点
+
+市面上已经有不少远程控制 Cursor/Antigravity 的方案和自动同意插件，但在实际长时间使用中都碰到了一些问题：
+
+### 远程控制方面
+
+| 方案 | 问题 |
+|------|------|
+| **[Remoat](https://github.com/nicepkg/remoat)** | CDP 交互方案很棒（本项目的基础），但它走的是 **Telegram** 通道——在中国大陆需要翻墙，不适合日常稳定使用 |
+| **[Porta](https://github.com/portal-labs-ai/porta-app)** 等 Web 方案 | 需要部署公网服务器或配置内网穿透，架构复杂；且没有现成的移动端通知和聊天交互体验 |
+
+**飞书的优势**：
+- 📲 **零部署**：飞书 WebSocket 长连接由飞书云端托管，不需要公网 IP、不需要 Nginx、不需要域名
+- 🔔 **原生通知**：AI 回复直接推送到手机通知栏，和聊微信一样自然
+- 💬 **聊天体验**：完整的对话历史、文件预览、图片查看，飞书 App 本身就是最好的 UI
+- ⏰ **定时任务**：结合飞书的消息通道，可以轻松实现定时触发 AI 执行自动化任务
+
+### 自动同意方面
+
+目前 VS Code / Cursor 生态有多个 Auto-Accept 扩展：
+
+| 扩展 | 问题 |
+|------|------|
+| [hasugoii.copilot-auto-accept](https://marketplace.visualstudio.com/items?itemName=hasugoii.copilot-auto-accept) | 依赖 VS Code 扩展 API，**IDE 版本更新后经常失效** |
+| [pesosz.cursor-auto-accept](https://marketplace.visualstudio.com/items?itemName=pesosz.cursor-auto-accept) | 同上，且按钮检测逻辑不够全面 |
+| [yazanbaker.vscode-auto-accept](https://marketplace.visualstudio.com/items?itemName=yazanbaker.vscode-auto-accept) | 扩展沙箱限制，无法可靠操作 DOM |
+
+**核心问题**：这些方案都是以 **VS Code 扩展** 形式运行，依赖 IDE 的扩展宿主环境。每次 Cursor / Antigravity 版本更新，扩展 API 或 DOM 结构一变，插件就可能失效，需要等作者适配——而你的无人值守工作流已经中断了。
+
+**本项目的方案**：`auto_accept_cdp.py` 是一个 **独立的 Python 进程**，通过 CDP 直接操作浏览器 DOM，不依赖任何扩展 API。综合了上述 3 个插件的按钮检测逻辑，加上 diff 保护、重试熔断等安全机制。IDE 更新只要没改 CDP 协议（几乎不会），自动同意就能继续工作。
+
 ## ✨ 功能亮点
 
 | 功能 | 说明 |
@@ -9,7 +42,7 @@
 | 📱 **远程对话** | 手机飞书发消息 → AI 处理 → 自动回复到飞书 |
 | 📎 **文件收发** | 双向文件传输（图片、文档、代码等） |
 | ⏰ **定时任务** | 可视化管理，支持每日/工作日/指定星期/月度触发 |
-| 🤖 **自动同意** | 自动点击 Agent 确认按钮（run/accept/allow），无人值守 |
+| 🤖 **自动同意** | 独立进程通过 CDP 自动点击确认按钮，不受 IDE 版本更新影响 |
 | 📊 **实时监控** | Web 状态大屏 + 系统托盘图标，随时掌握系统状态 |
 | 🐕 **看门狗守护** | 进程挂了自动重启，三重保险确保 7×24 运行 |
 
