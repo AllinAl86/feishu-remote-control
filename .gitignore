@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+.venv/
+env/
+venv/
+
+# Runtime files
+status.json
+auto_accept_status.json
+scheduled_tasks.json
+scheduled_tasks_history.json
+debug.log
+watchdog.log
+.heartbeat
+msg.txt
+feishu_reply_tmp.md
+feishu_progress_tmp.md
+
+# Temporary files
+*.tmp
+~$*
+
+# Received files
+received_files/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store

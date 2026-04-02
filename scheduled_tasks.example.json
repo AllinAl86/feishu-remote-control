@@ -1,0 +1,29 @@
+[
+  {
+    "time": "09:00",
+    "message": "Good morning! Check my task list and summarize today's priorities.",
+    "enabled": true,
+    "name": "Daily Morning Brief",
+    "weekdays": [0, 1, 2, 3, 4]
+  },
+  {
+    "time": "18:00",
+    "message": "Summarize what was accomplished today based on our conversation history.",
+    "enabled": true,
+    "name": "Daily Work Summary",
+    "weekdays": [0, 1, 2, 3, 4]
+  },
+  {
+    "time": "21:00",
+    "message": "Scan today's conversations and update knowledge base with any new insights.",
+    "enabled": true,
+    "name": "Daily Memory Sync"
+  },
+  {
+    "time": "20:00",
+    "message": "Perform weekly system review: scan conversations, update knowledge base, generate report.",
+    "enabled": true,
+    "name": "Weekly System Review",
+    "weekday": 5
+  }
+]
