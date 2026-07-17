@@ -222,6 +222,21 @@ feishu_tray.py 托盘监控 → 自动拉起看门狗
 
 MIT License
 
+## 🤝 Contributing and maintenance
+
+- Read [SECURITY.md](SECURITY.md) before reporting a vulnerability. Do not include credentials, user identifiers, chat records, or runtime logs in a public issue.
+- See [CHANGELOG.md](CHANGELOG.md) for release history.
+- Use the supplied bug report and feature request templates when opening an issue.
+- The project uses Codex to assist with PR review, focused test generation, documentation maintenance, and release preparation. See [docs/CODEX_FOR_OSS.md](docs/CODEX_FOR_OSS.md).
+
+### Local checks
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The GitHub Actions workflow runs the same public-repository check on pushes and pull requests.
+
 ## 🙏 致谢
 
 - [Remoat](https://github.com/nicepkg/remoat) — CDP 交互方案参考

@@ -9,6 +9,8 @@ build/
 
 # Environment
 .env
+.env.*
+!.env.example
 .venv/
 env/
 venv/
@@ -21,6 +23,14 @@ scheduled_tasks_history.json
 debug.log
 watchdog.log
 .heartbeat
+*.log
+*.out.log
+*.err.log
+*_status.json
+*_sessions.json
+*_contexts.json
+*_dead_letters.jsonl
+reply_supplements.jsonl
 msg.txt
 feishu_reply_tmp.md
 feishu_progress_tmp.md
@@ -31,6 +41,16 @@ feishu_progress_tmp.md
 
 # Received files
 received_files/
+conversation_logs/
+conversation_saves/
+output/
+release/
+tmp/
+.secrets/
+.pipeline/
+
+# Local project artifacts, not part of the distributable source repository
+20260402-其他-项目展示稿/
 
 # IDE
 .vscode/
